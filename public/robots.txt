@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*?*
 Disallow: /api/
 
-Sitemap: https://painpoint.app/sitemap.xml
+Sitemap: https://buildwhat.app/sitemap.xml

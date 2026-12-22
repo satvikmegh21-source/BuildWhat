@@ -74,7 +74,7 @@ export function SignalCollapseBand() {
               Scattered tabs collapse into one filterable index.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-black/70 sm:text-[15px]">
-              Instead of bouncing across forums, review dumps, and threads for hours, PainPoint
+              Instead of bouncing across forums, review dumps, and threads for hours, BuildWhat
               normalizes noisy complaints into structured briefs scored by severity, build scope,
               and monetization potential.
             </p>

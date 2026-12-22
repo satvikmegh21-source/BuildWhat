@@ -16,10 +16,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-black/75">
           <span className="text-sm font-bold uppercase tracking-[-0.04em] text-black">
-            PainPoint
+            BuildWhat
           </span>
           <span>Version 1 — localStorage persistence</span>
-          <span className="tabular-nums font-mono text-black/70">© {year} PainPoint</span>
+          <span className="tabular-nums font-mono text-black/70">© {year} BuildWhat</span>
         </div>
 
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-xs font-medium text-black/80">

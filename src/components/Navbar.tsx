@@ -30,7 +30,7 @@ export function Navbar({
             onNavigate('/');
           }}
           className="group flex shrink-0 items-center gap-2 focus-visible:rounded-full"
-          aria-label="PainPoint home"
+          aria-label="BuildWhat home"
         >
           <svg
             width="22"
@@ -44,7 +44,7 @@ export function Navbar({
             <circle cx="17.5" cy="7" r="5" fill="#000" />
           </svg>
           <span className="text-[15px] font-bold tracking-[-0.04em] text-black uppercase">
-            PainPoint
+            BuildWhat
           </span>
         </a>
 

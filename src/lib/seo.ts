@@ -1,12 +1,12 @@
 import { ProblemItem } from '../types/problem';
 
 export const SITE_CONFIG = {
-  name: 'PainPoint',
-  origin: 'https://painpoint.app',
-  defaultTitle: 'PainPoint — Curated Problem Discovery for Builders',
+  name: 'BuildWhat',
+  origin: 'https://buildwhat.app',
+  defaultTitle: 'BuildWhat — Curated Problem Discovery for Builders',
   defaultDescription:
     'Discover 24 validated startup and micro-SaaS pain points across 8 niches, sourced from Reddit, X, Hacker News, G2, and the App Store.',
-  ogImage: 'https://painpoint.app/og-preview.svg',
+  ogImage: 'https://buildwhat.app/og-preview.svg',
   twitterCard: 'summary_large_image',
   lastModified: '2026-12-22',
 } as const;
@@ -30,16 +30,16 @@ export function buildSeoMeta(
   if (route === '/policy-methodology') {
     const canonicalUrl = `${SITE_CONFIG.origin}/policy-methodology`;
     return {
-      title: 'Policy & Methodology — PainPoint',
+      title: 'Policy & Methodology — BuildWhat',
       description:
-        'How PainPoint sources, validates, scores, and maintains curated builder problems, plus localStorage privacy disclosures and takedown policies.',
+        'How BuildWhat sources, validates, scores, and maintains curated builder problems, plus localStorage privacy disclosures and takedown policies.',
       canonicalUrl,
       robots: 'index, follow',
       ogType: 'article',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: 'Policy & Methodology — PainPoint',
+        name: 'Policy & Methodology — BuildWhat',
         url: canonicalUrl,
         dateModified: SITE_CONFIG.lastModified,
         isPartOf: {
@@ -48,7 +48,7 @@ export function buildSeoMeta(
           url: SITE_CONFIG.origin,
         },
         description:
-          'Data sourcing, verification rubric, scoring methodology, privacy disclosures, and takedown procedures for PainPoint.',
+          'Data sourcing, verification rubric, scoring methodology, privacy disclosures, and takedown procedures for BuildWhat.',
       },
     };
   }

@@ -6,9 +6,9 @@ import {
 } from './validation';
 
 const STORAGE_KEYS = {
-  SAVED_IDS: 'painpoint:v1:saved_ids',
-  UPVOTED_IDS: 'painpoint:v1:upvoted_ids',
-  WAITLIST_EMAILS: 'painpoint:v1:waitlist_emails',
+  SAVED_IDS: 'buildwhat:v1:saved_ids',
+  UPVOTED_IDS: 'buildwhat:v1:upvoted_ids',
+  WAITLIST_EMAILS: 'buildwhat:v1:waitlist_emails',
 } as const;
 
 function readBoundedStringArray(

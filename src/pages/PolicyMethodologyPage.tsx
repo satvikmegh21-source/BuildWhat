@@ -66,7 +66,7 @@ export function PolicyMethodologyPage({ onBackToExplorer }: PolicyMethodologyPag
             Policy &amp; Methodology
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-black/75 sm:text-base">
-            How PainPoint curates, validates, scores, and maintains problem statements — plus
+            How BuildWhat curates, validates, scores, and maintains problem statements — plus
             exact disclosures on local browser storage, privacy rights, and corrections.
           </p>
           <p className="mt-4 font-mono text-xs text-black/70">
@@ -86,7 +86,7 @@ export function PolicyMethodologyPage({ onBackToExplorer }: PolicyMethodologyPag
             1. Problem Sourcing &amp; Curation
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-black/75">
-            PainPoint surfaces recurring user pain points drawn from public developer, founder, and
+            BuildWhat surfaces recurring user pain points drawn from public developer, founder, and
             buyer discussions across five source categories: Reddit, X (Twitter), Hacker News, G2
             Reviews, and App Store Reviews. Each candidate entry is deduplicated by problem ID,
             stripped of promotional fluff, and normalized to a strict schema before it can render.
@@ -220,17 +220,17 @@ export function PolicyMethodologyPage({ onBackToExplorer }: PolicyMethodologyPag
               </thead>
               <tbody className="divide-y divide-black/10 text-black/80">
                 <tr>
-                  <td className="px-4 py-2.5 font-mono">painpoint:v1:saved_ids</td>
+                  <td className="px-4 py-2.5 font-mono">buildwhat:v1:saved_ids</td>
                   <td className="px-4 py-2.5">Bookmarked problem IDs</td>
                   <td className="px-4 py-2.5">Max 500 validated IDs</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5 font-mono">painpoint:v1:upvoted_ids</td>
+                  <td className="px-4 py-2.5 font-mono">buildwhat:v1:upvoted_ids</td>
                   <td className="px-4 py-2.5">Local upvote toggle state</td>
                   <td className="px-4 py-2.5">Max 500 validated IDs</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5 font-mono">painpoint:v1:waitlist_emails</td>
+                  <td className="px-4 py-2.5 font-mono">buildwhat:v1:waitlist_emails</td>
                   <td className="px-4 py-2.5">V2 digest form demo entry</td>
                   <td className="px-4 py-2.5">Max 25 validated emails (never sent externally in V1)</td>
                 </tr>

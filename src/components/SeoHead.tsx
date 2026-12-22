@@ -50,7 +50,7 @@ export function SeoHead({ route, problems, hasActiveFilters }: SeoHeadProps) {
     upsertMeta('name', 'twitter:image', SITE_CONFIG.ogImage);
 
     // Safe DOM script injection with escaped JSON-LD (never dangerouslySetInnerHTML)
-    const scriptId = 'painpoint-jsonld';
+    const scriptId = 'buildwhat-jsonld';
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');

@@ -113,7 +113,7 @@ export function Hero({ totalProblems, totalNiches, criticalCount, onExploreClick
 
           <div className="reveal-up lg:col-span-5 lg:pl-8" style={{ animationDelay: '160ms' }}>
             <p className="max-w-md text-[15px] leading-relaxed text-black/70 sm:text-[17px]">
-              PainPoint gathers concrete user complaints from across the web so founders and indie
+              BuildWhat gathers concrete user complaints from across the web so founders and indie
               hackers can filter by niche, severity, monetization, and build scope before coding.
             </p>
 

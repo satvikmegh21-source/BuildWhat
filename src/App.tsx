@@ -40,11 +40,11 @@ function getCurrentRoute(): AppRoute {
   return window.location.pathname === '/policy-methodology' ? '/policy-methodology' : '/';
 }
 
-interface PainPointShellProps {
+interface BuildWhatShellProps {
   problems: ProblemItem[];
 }
 
-function PainPointShell({ problems }: PainPointShellProps) {
+function BuildWhatShell({ problems }: BuildWhatShellProps) {
   const [route, setRoute] = useState<AppRoute>(getCurrentRoute);
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTER_STATE);
   const [sortBy, setSortBy] = useState<SortOption>('most-severe');
@@ -399,7 +399,7 @@ function PainPointShell({ problems }: PainPointShellProps) {
 }
 
 export function App() {
-  return <PreloaderGate>{(problems) => <PainPointShell problems={problems} />}</PreloaderGate>;
+  return <PreloaderGate>{(problems) => <BuildWhatShell problems={problems} />}</PreloaderGate>;
 }
 
 export default App;
