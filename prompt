@@ -1,0 +1,57 @@
+# Role
+Act as a Staff Full-Stack Engineer, Senior Product Designer, and Growth Strategist. Build a complete, production-grade **Version 1 web application** called **"PainPoint"** (a curated problem-discovery engine for builders, indie hackers, and founders).
+
+# Objective
+In today’s AI era, execution is easy—**finding a real, validated problem in your niche is the hard part.** Build a visually stunning, fast, and interactive web app that aggregates real-world problems from across the internet, allowing users to filter by niche, passion, source, severity, and build difficulty so they can immediately discover what to build next.
+
+Architect the codebase cleanly so it is **Version 1** (powered by rich, realistic client-side mock data + `localStorage` persistence) while being trivially extensible for **Version 2** (backend database, live scrapers, user accounts, upvoting, and community submissions).
+
+# Tech Stack
+- React (or Next.js App Router) + TypeScript
+- Tailwind CSS for styling
+- `lucide-react` for crisp iconography
+- Clean, modular component architecture with zero `// TODO` placeholders
+
+# Design System & Aesthetic
+- **Theme:** Modern dark-mode-first UI inspired by Linear, Vercel, and Stripe.
+- **Palette:** Deep obsidian background (`#09090B`), elevated card surfaces (`#111114`), crisp hairline borders (`#27272A`), primary text (`#FAFAFA`), muted metadata (`#A1A1AA`), and a single high-signal accent color (electric indigo `#6366F1` or emerald `#10B981` for monetization/validation badges).
+- **Typography:** Clean sans-serif (`Inter` or system UI stack) with strong typographic hierarchy and tabular numbers for scores/counts.
+- **Polish:** Subtle hover border glows, smooth transitions, clean spacing, and zero visual clutter.
+
+# Core Layout & Features
+
+### 1. High-Converting Hero & Navigation
+- **Navbar:** Logo, concise tagline, quick search trigger, saved/bookmarked counter button, and a "Submit Problem (V2 Soon)" pill button.
+- **Hero Section:** Punchy, builder-focused headline: *"Execution is cheap. Finding a real problem isn’t."* Subtext explaining the platform, a live stats strip (e.g., *24+ Curated Problems • 8 Niches • Sourced from Reddit, X, G2 & Hacker News*), and a primary CTA that smoothly scrolls to the explorer.
+
+### 2. Advanced Multi-Select Checkbox Filter Sidebar
+- Sticky left sidebar on desktop; smooth slide-over filter drawer on mobile.
+- **Real-time Keyword Search** at the top (searches titles, descriptions, niches, and evidence quotes).
+- **Custom-Styled Filter Checkboxes** (accessible native `<input type="checkbox">` paired with crisp custom UI, showing dynamic item counts next to each option):
+  - **Niche / Passion:** SaaS & DevTools, AI & Automation, E-Commerce, Creator Economy, Health & Wellness, FinTech, Education, Remote Work
+  - **Source Platform:** Reddit, X (Twitter), Hacker News, G2 Reviews, App Store Reviews
+  - **Difficulty to Build:** Weekend Project, 1–2 Weeks, 1+ Month
+  - **Monetization Potential:** High (B2B/SaaS), Medium (Micro-SaaS), Low (Free/Ad-supported)
+  - **Severity Score:** Critical (8–10), Moderate (5–7), Minor (1–4)
+- **Active Filter Bar:** Above the card grid, display removable pill tags for every active filter checkbox plus a **"Reset All"** button.
+
+### 3. Explorer Controls & Card Grid
+- Top toolbar showing total matching results (e.g., *"Showing 8 of 24 problems"*), a **"Saved Only"** toggle, and a **Sort Dropdown** (Most Severe, Highest Monetization, Easiest to Build, Most Upvoted).
+- Responsive grid of **Problem Cards** (2–3 columns on desktop, 1 on mobile). Each card displays:
+  - Niche badge & Source platform tag
+  - Crisp, action-oriented problem title
+  - 2-line summary of the pain point
+  - Key metrics row: Severity Score (e.g., `9/10`), Build Difficulty, and Monetization Potential badge
+  - Interactive **Upvote** toggle and **Bookmark/Save** button (persisted in `localStorage`)
+
+### 4. Problem Detail Slide-Over Drawer
+- Clicking any card opens a smooth right-side drawer (closable via `Esc` key, backdrop click, or close button) containing:
+  - Full problem breakdown & **"Why it matters"**
+  - **Evidence Quote:** Realistic simulated quote from the source platform (e.g., a frustrated Reddit comment or G2 review)
+  - **Target Audience** & **Willingness to Pay**
+  - **Suggested MVP Angle:** A 2–3 sentence actionable starting point for a builder
+  - Upvote and Save buttons synced with the grid
+
+### 5. Growth & Edge States
+- **Empty State:** If filter combinations return 0 results, show a clean, helpful empty state with a single **"Clear Filters"** button.
+- **Newsletter / V2 Waitlist Strip:** Subtle bottom banner inviting builders to get a *"
