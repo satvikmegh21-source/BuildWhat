@@ -35,6 +35,8 @@ export type SortOption =
 
 export type EvidenceStatus = 'verified' | 'needs_verification' | 'illustrative';
 
+export type WtpBasis = 'hypothesis' | 'research_backed';
+
 export type EvidenceType =
   | 'thread'
   | 'review'
@@ -53,12 +55,14 @@ export interface ProblemItem {
   source: SourcePlatform;
   difficulty: Difficulty;
   monetization: Monetization;
-  severity: number; // 1–10 (estimated)
-  upvotes: number;
+  severity: number; // 1–10 (BuildWhat estimated score)
+  upvotes: number; // Genuine verified vote count (0 when no backend votes exist yet)
   targetAudience: string;
   willingnessToPay: string;
-  evidenceQuote: string;
-  evidenceSource: string;
+  wtp_basis?: WtpBasis; // Defaults strictly to 'hypothesis' unless cited
+  wtp_citation_url?: string; // Verified https:// or http:// study/citation URL
+  evidenceQuote?: string; // Only populated when verified with source_url + published_at
+  evidenceSource?: string; // Neutral category reference (no fake ratings/likes)
   sourceUrl?: string; // Legacy alias for optional verified https:// or http:// source permalink
   // Structured evidence metadata (never fabricated; omit when unavailable)
   source_platform?: SourcePlatform;
@@ -71,7 +75,7 @@ export interface ProblemItem {
   evidence_status?: EvidenceStatus;
   evidence_type?: EvidenceType;
   mvpIdea: string;
-  createdAt: string; // ISO date string
+  createdAt: string; // ISO date string of internal brief creation (not source publication date)
 }
 
 export interface FilterState {

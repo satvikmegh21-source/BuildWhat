@@ -10,6 +10,7 @@ import {
   ProblemItem,
   SOURCES,
   SourcePlatform,
+  WtpBasis,
 } from '../types/problem';
 
 const NICHE_SET = new Set<string>(NICHES);
@@ -17,6 +18,7 @@ const SOURCE_SET = new Set<string>(SOURCES);
 const DIFFICULTY_SET = new Set<string>(DIFFICULTIES);
 const MONETIZATION_SET = new Set<string>(MONETIZATIONS);
 const EVIDENCE_STATUS_SET = new Set<string>(['verified', 'needs_verification', 'illustrative']);
+const WTP_BASIS_SET = new Set<string>(['hypothesis', 'research_backed']);
 const EVIDENCE_TYPE_SET = new Set<string>([
   'thread',
   'review',
@@ -90,8 +92,12 @@ export function isValidProblemItem(value: unknown): value is ProblemItem {
   if (!isNonEmptyString(value.whyItMatters, 1000)) return false;
   if (!isNonEmptyString(value.targetAudience, 500)) return false;
   if (!isNonEmptyString(value.willingnessToPay, 300)) return false;
-  if (!isNonEmptyString(value.evidenceQuote, 1200)) return false;
-  if (!isNonEmptyString(value.evidenceSource, 300)) return false;
+  if (value.evidenceQuote !== undefined && !isNonEmptyString(value.evidenceQuote, 1200)) {
+    return false;
+  }
+  if (value.evidenceSource !== undefined && !isNonEmptyString(value.evidenceSource, 300)) {
+    return false;
+  }
   if (!isNonEmptyString(value.mvpIdea, 1200)) return false;
 
   if (typeof value.niche !== 'string' || !NICHE_SET.has(value.niche)) return false;
@@ -174,6 +180,19 @@ export function isValidProblemItem(value: unknown): value is ProblemItem {
     return false;
   }
 
+  if (
+    value.wtp_basis !== undefined &&
+    (typeof value.wtp_basis !== 'string' || !WTP_BASIS_SET.has(value.wtp_basis))
+  ) {
+    return false;
+  }
+
+  if (value.wtp_citation_url !== undefined) {
+    if (typeof value.wtp_citation_url !== 'string' || !isSafeHttpUrl(value.wtp_citation_url)) {
+      return false;
+    }
+  }
+
   return true;
 }
 
@@ -200,6 +219,10 @@ export function validateProblemDataset(payload: unknown): ValidationResult {
       rejectedCount += 1;
       continue;
     }
+    const safeWtpCitation = sanitizeExternalUrl(entry.wtp_citation_url);
+    const resolvedWtpBasis: WtpBasis =
+      entry.wtp_basis === 'research_backed' && safeWtpCitation ? 'research_backed' : 'hypothesis';
+
     seenIds.add(entry.id);
     problems.push({
       id: entry.id,
@@ -215,8 +238,10 @@ export function validateProblemDataset(payload: unknown): ValidationResult {
       upvotes: entry.upvotes,
       targetAudience: entry.targetAudience.trim(),
       willingnessToPay: entry.willingnessToPay.trim(),
-      evidenceQuote: entry.evidenceQuote.trim(),
-      evidenceSource: entry.evidenceSource.trim(),
+      wtp_basis: resolvedWtpBasis,
+      wtp_citation_url: safeWtpCitation ?? undefined,
+      evidenceQuote: entry.evidenceQuote?.trim(),
+      evidenceSource: entry.evidenceSource?.trim(),
       sourceUrl: sanitizeExternalUrl(entry.sourceUrl) ?? undefined,
       source_platform: entry.source_platform,
       source_url: sanitizeExternalUrl(entry.source_url) ?? undefined,

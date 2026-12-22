@@ -64,8 +64,10 @@ export function matchesFilters(
       item.fullDescription,
       item.niche,
       item.source,
-      item.evidenceQuote,
-      item.evidenceSource,
+      item.evidenceQuote ?? '',
+      item.evidenceSource ?? '',
+      item.original_quote ?? '',
+      item.source_title ?? '',
       item.targetAudience,
       item.mvpIdea,
     ]

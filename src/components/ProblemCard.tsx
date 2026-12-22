@@ -1,6 +1,6 @@
 import { ArrowUp, Bookmark, Clock, ExternalLink } from 'lucide-react';
-import { sanitizeExternalUrl } from '../lib/validation';
 import { ProblemItem } from '../types/problem';
+import { formatSourceDate, resolveEvidence } from '../utils/evidence';
 import { getMonetizationShortLabel } from '../utils/filters';
 import { getNicheColor } from '../utils/nicheTheme';
 
@@ -24,11 +24,11 @@ export function ProblemCard({
   const displayUpvotes = problem.upvotes + (isUpvoted ? 1 : 0);
   const nicheColor = getNicheColor(problem.niche);
   const isHighMon = problem.monetization === 'High (B2B/SaaS)';
-  const safeSourceUrl = sanitizeExternalUrl(problem.sourceUrl);
+  const evidence = resolveEvidence(problem);
 
   return (
     <article className="group relative flex h-full flex-col rounded-[20px] border border-black/12 bg-white p-5 shadow-soft transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-black/45">
-      {/* Header metadata: pastel Bauhaus swatch + niche + mono source */}
+      {/* Header metadata: pastel Bauhaus swatch + niche + honest source/date */}
       <div className="mb-3.5 flex items-center justify-between gap-3 text-xs">
         <span className="inline-flex min-w-0 items-center gap-2 font-medium text-black">
           <span
@@ -39,7 +39,9 @@ export function ProblemCard({
           <span className="truncate">{problem.niche}</span>
         </span>
         <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.04em] text-black/65">
-          {problem.source}
+          {evidence.status === 'verified' && evidence.publishedAt
+            ? `${evidence.platform} / ${formatSourceDate(evidence.publishedAt)}`
+            : 'Source unverified'}
         </span>
       </div>
 
@@ -55,15 +57,15 @@ export function ProblemCard({
       </h3>
 
       {/* 2-line summary */}
-      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-black/62">
+      <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-black/65">
         {problem.summary}
       </p>
 
-      {/* Clean horizontal hairline row (Loopsii checklist style) */}
+      {/* Clean horizontal hairline row clearly labeled as estimates / hypotheses */}
       <div className="mb-4 mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-y border-black/10 py-3 text-xs">
         <div
           className="inline-flex items-center gap-2"
-          title={`Severity score ${problem.severity} out of 10`}
+          title={`Estimated Severity: ${problem.severity}/10 (BuildWhat score)`}
         >
           <span className="h-1.5 w-10 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
             <span
@@ -72,51 +74,60 @@ export function ProblemCard({
             />
           </span>
           <span className="tabular-nums font-mono font-semibold text-black">
-            {problem.severity}/10
+            Est. {problem.severity}/10
           </span>
         </div>
 
         <span className="inline-flex items-center gap-1 font-medium text-black/75">
-          <Clock className="h-3.5 w-3.5 text-black/45" aria-hidden="true" />
+          <Clock className="h-3.5 w-3.5 text-black/60" aria-hidden="true" />
           <span>{problem.difficulty}</span>
         </span>
 
         {isHighMon ? (
-          <span className="rounded-full bg-[#c4f041] px-2 py-0.5 text-[11px] font-semibold text-black">
-            {getMonetizationShortLabel(problem.monetization)}
+          <span
+            title="Monetization hypothesis"
+            className="rounded-full bg-[#c4f041] px-2 py-0.5 text-[11px] font-semibold text-black"
+          >
+            {getMonetizationShortLabel(problem.monetization)} · Hyp.
           </span>
         ) : (
-          <span className="text-[11px] font-medium text-black/70">
+          <span title="Monetization hypothesis" className="text-[11px] font-medium text-black/70">
             {getMonetizationShortLabel(problem.monetization)}
           </span>
         )}
       </div>
 
-      {/* Honest source line: clickable link when verified, explicit pending label otherwise */}
-      <div className="relative z-10 mb-3 text-[11px] font-mono text-black/65">
-        {safeSourceUrl ? (
+      {/* Honest source line: clickable link only when verified with valid URL */}
+      <div className="relative z-10 mb-3 font-mono text-[11px] text-black/65">
+        {evidence.status === 'verified' && evidence.url ? (
           <a
-            href={safeSourceUrl}
+            href={evidence.url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 underline decoration-black/25 underline-offset-2 transition-colors hover:text-black hover:decoration-black"
           >
-            <span>Source thread</span>
+            <span>View original source</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
+        ) : evidence.status === 'needs_verification' ? (
+          <span>Source unverified · Date unverified</span>
         ) : (
-          <span>Source pending (illustrative entry)</span>
+          <span>Illustrative example · Source unverified</span>
         )}
       </div>
 
-      {/* Action row pinned cleanly to the bottom */}
+      {/* Action row pinned cleanly to the bottom (genuine local votes only) */}
       <div className="relative z-10 mt-auto flex items-center justify-between gap-2 pt-0.5">
         <button
           type="button"
           onClick={() => onToggleUpvote(problem.id)}
           aria-pressed={isUpvoted}
-          aria-label={`${isUpvoted ? 'Remove upvote from' : 'Upvote'} ${problem.title} (${displayUpvotes} upvotes)`}
-          className={`inline-flex h-10 sm:h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 sm:px-3 text-xs font-medium transition-colors ${
+          aria-label={
+            displayUpvotes === 0
+              ? `Upvote ${problem.title} (no votes yet)`
+              : `${isUpvoted ? 'Remove upvote from' : 'Upvote'} ${problem.title} (${displayUpvotes} ${displayUpvotes === 1 ? 'vote' : 'votes'})`
+          }
+          className={`inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-medium transition-colors sm:h-8 sm:px-3 ${
             isUpvoted
               ? 'border-black bg-black text-white'
               : 'border-black/15 bg-white text-black hover:border-black'
@@ -126,7 +137,9 @@ export function ProblemCard({
             className={`h-3.5 w-3.5 ${isUpvoted ? 'text-[#c4f041]' : 'text-black/70'}`}
             aria-hidden="true"
           />
-          <span className="tabular-nums font-mono">{displayUpvotes}</span>
+          <span className="tabular-nums font-mono">
+            {displayUpvotes === 0 ? '0' : displayUpvotes}
+          </span>
         </button>
 
         <button
@@ -134,7 +147,7 @@ export function ProblemCard({
           onClick={() => onToggleSave(problem.id)}
           aria-pressed={isSaved}
           aria-label={`${isSaved ? 'Remove bookmark for' : 'Save'} ${problem.title}`}
-          className={`inline-flex h-10 sm:h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 sm:px-3 text-xs font-medium transition-colors ${
+          className={`inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-medium transition-colors sm:h-8 sm:px-3 ${
             isSaved
               ? 'border-black bg-[#c4f041] text-black'
               : 'border-black/15 bg-white text-black hover:border-black'

@@ -26,9 +26,14 @@ const SCORING_RUBRIC = [
 
 const CHANGELOG = [
   {
+    version: '1.2',
+    date: '2026-12-22',
+    changes: 'Removed all synthetic evidence quotes, fake review metrics, and seeded upvote counts. Enforced strict Source unverified / Date unverified, Estimated Severity, Hypothesis WTP, and 0-vote defaults across V1.',
+  },
+  {
     version: '1.1',
     date: '2026-12-22',
-    changes: 'Added data-gated wave preloader, runtime schema validation, hardened localStorage bounds, CSP/security headers, JSON-LD structured data, and Policy & Methodology documentation.',
+    changes: 'Added data-gated preloader, runtime schema validation, hardened localStorage bounds, CSP/security headers, JSON-LD structured data, and Policy & Methodology documentation.',
   },
   {
     version: '1.0',
@@ -70,7 +75,7 @@ export function PolicyMethodologyPage({ onBackToExplorer }: PolicyMethodologyPag
             exact disclosures on local browser storage, privacy rights, and corrections.
           </p>
           <p className="mt-4 font-mono text-xs text-black/70">
-            Last updated: December 22, 2026 &nbsp;/&nbsp; Version 1.1
+            Last updated: December 22, 2026 &nbsp;/&nbsp; Version 1.2
           </p>
         </div>
       </section>
@@ -96,8 +101,10 @@ export function PolicyMethodologyPage({ onBackToExplorer }: PolicyMethodologyPag
               <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 bg-black" />
               <span>
                 <strong>Version 1 (current):</strong> Powered by a curated, statically bundled seed
-                dataset of 24 illustrative problem briefs with simulated evidence quotes designed
-                for rapid exploration and portfolio evaluation.
+                dataset of 24 illustrative problem briefs. All synthetic quotes, fake review
+                ratings, and seeded upvote counts have been removed—votes start at 0 (local only),
+                sources display as unverified until linked to real public permalinks, and all WTP
+                ranges are labeled as hypotheses.
               </span>
             </li>
             <li className="flex items-start gap-3 py-2.5">

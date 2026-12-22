@@ -3,26 +3,26 @@ import { ArrowDown } from 'lucide-react';
 
 const RAW_TABS = [
   {
-    source: 'Reddit · r/AI_Agents',
-    snippet: '“Client burned $420 in tokens overnight on a retry loop…”',
+    source: 'Example theme · AI & Automation',
+    snippet: 'Agencies struggling to attribute shared LLM API spend per client workflow.',
     color: '#fa8e66',
     scatteredTransform: 'translate3d(-18px, -10px, 0) rotate(-3.5deg)',
   },
   {
-    source: 'Hacker News',
-    snippet: '“Every deploy we grep logs praying we didn’t drop a webhook…”',
+    source: 'Example theme · SaaS & DevTools',
+    snippet: 'Small engineering teams needing reliable webhook replay after brief deploys.',
     color: '#c4f041',
     scatteredTransform: 'translate3d(20px, -14px, 0) rotate(2.8deg)',
   },
   {
-    source: 'G2 Reviews',
-    snippet: '“Two Net-60 invoices slipped and payroll turned into panic…”',
+    source: 'Example theme · FinTech',
+    snippet: 'Service studios tracking cash-flow gaps when Net-60 invoices slip.',
     color: '#bee7f5',
     scatteredTransform: 'translate3d(-12px, 12px, 0) rotate(-2.2deg)',
   },
   {
-    source: 'App Store Reviews',
-    snippet: '“Just want Decision, Owner, Due Date — not a book report…”',
+    source: 'Example theme · Productivity',
+    snippet: 'Operators turning long meeting transcripts into concise decision lists.',
     color: '#f3bd77',
     scatteredTransform: 'translate3d(16px, 10px, 0) rotate(3deg)',
   },

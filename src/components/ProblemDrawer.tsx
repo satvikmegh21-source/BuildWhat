@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { sanitizeExternalUrl } from '../lib/validation';
 import { ProblemItem } from '../types/problem';
 import { formatSourceDate, resolveEvidence } from '../utils/evidence';
 import { getNicheColor } from '../utils/nicheTheme';
@@ -64,13 +65,8 @@ export function ProblemDrawer({
   const displayUpvotes = problem.upvotes + (isUpvoted ? 1 : 0);
   const nicheColor = getNicheColor(problem.niche);
   const evidence = resolveEvidence(problem);
-
-  const severityLabel =
-    problem.severity >= 8
-      ? 'Critical (estimated)'
-      : problem.severity >= 5
-        ? 'Moderate (estimated)'
-        : 'Minor (estimated)';
+  const safeWtpCitationUrl = sanitizeExternalUrl(problem.wtp_citation_url);
+  const isWtpResearchBacked = problem.wtp_basis === 'research_backed' && Boolean(safeWtpCitationUrl);
 
   return (
     <div
@@ -101,11 +97,11 @@ export function ProblemDrawer({
             <span className="text-black/45" aria-hidden="true">
               /
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-black/80">
-              {evidence.platform}
-            </span>
-            {evidence.status === 'verified' && evidence.publishedAt && (
+            {evidence.status === 'verified' && evidence.publishedAt ? (
               <>
+                <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-black/80">
+                  {evidence.platform}
+                </span>
                 <span className="text-black/45" aria-hidden="true">
                   /
                 </span>
@@ -113,6 +109,10 @@ export function ProblemDrawer({
                   {formatSourceDate(evidence.publishedAt)}
                 </span>
               </>
+            ) : (
+              <span className="font-mono text-[11px] text-black/75">
+                Source unverified · Date unverified
+              </span>
             )}
           </div>
 
@@ -281,13 +281,11 @@ export function ProblemDrawer({
                       Illustrative Example — no verified original source linked
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-black/75">
-                      This brief is included as an illustrative problem scenario to demonstrate
-                      BuildWhat’s structure and filtering. It does not currently link to a
-                      verified public post, review, or date, so no quote is shown as customer
-                      evidence.
+                      No verified primary quote attached. This brief is an illustrative problem
+                      scenario without a verified public post, review, or publication date.
                     </p>
                     <p className="mt-2 font-mono text-[11px] text-black/65">
-                      Category reference: {evidence.platform}
+                      Source unverified · Date unverified · Category: {evidence.platform}
                     </p>
                   </div>
                 </div>
@@ -326,7 +324,15 @@ export function ProblemDrawer({
                     {problem.severity}/10
                   </span>
                 </dd>
-                <dd className="mt-0.5 text-[11px] text-black/65">{severityLabel}</dd>
+                <dd className="mt-0.5 text-[11px] text-black/65">
+                  Estimated Severity: {problem.severity}/10 (BuildWhat score) —{' '}
+                  <a
+                    href="/policy-methodology#scoring"
+                    className="underline decoration-black/30 underline-offset-2 hover:text-black"
+                  >
+                    Methodology
+                  </a>
+                </dd>
               </div>
 
               <div>
@@ -384,16 +390,37 @@ export function ProblemDrawer({
               </div>
 
               <div>
-                <h4 className="flex items-center gap-1.5 text-sm font-semibold text-black">
+                <h4 className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-black">
                   <DollarSign className="h-4 w-4 text-black/65" aria-hidden="true" />
-                  <span>Willingness to pay (estimate)</span>
+                  <span>Est. WTP</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] ${
+                      isWtpResearchBacked
+                        ? 'border border-black bg-[#c4f041] text-black'
+                        : 'border border-black/20 bg-[#f0f0f0] text-black/80'
+                    }`}
+                  >
+                    {isWtpResearchBacked ? 'Research-backed' : 'Hypothesis'}
+                  </span>
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-black/75">
                   {problem.willingnessToPay}
                 </p>
-                <p className="mt-1 font-mono text-[10.5px] text-black/60">
-                  Estimate only — validate directly with buyers.
-                </p>
+                {isWtpResearchBacked && safeWtpCitationUrl ? (
+                  <a
+                    href={safeWtpCitationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] text-black underline decoration-black/30 underline-offset-2 hover:decoration-black"
+                  >
+                    <span>View pricing citation</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <p className="mt-1 font-mono text-[10.5px] text-black/65">
+                    Hypothesis only — not verified market research.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -433,8 +460,12 @@ export function ProblemDrawer({
                 className={`h-4 w-4 ${isUpvoted ? 'text-[#c4f041]' : ''}`}
                 aria-hidden="true"
               />
-              <span className="tabular-nums font-mono">{displayUpvotes}</span>
-              <span>{isUpvoted ? 'Upvoted' : 'Upvote'}</span>
+              <span className="tabular-nums font-mono">
+                {displayUpvotes === 0 ? '—' : displayUpvotes}
+              </span>
+              <span>
+                {isUpvoted ? 'Upvoted' : displayUpvotes === 0 ? 'No votes yet' : 'Upvote'}
+              </span>
             </button>
 
             <button
