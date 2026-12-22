@@ -113,8 +113,9 @@ export function Hero({ totalProblems, totalNiches, criticalCount, onExploreClick
 
           <div className="reveal-up lg:col-span-5 lg:pl-8" style={{ animationDelay: '160ms' }}>
             <p className="max-w-md text-[15px] leading-relaxed text-black/70 sm:text-[17px]">
-              BuildWhat gathers concrete user complaints from across the web so founders and indie
-              hackers can filter by niche, severity, monetization, and build scope before coding.
+              Version 1 features {totalProblems} curated, illustrative problem briefs across{' '}
+              {totalNiches} niches so builders can filter by severity, monetization, and build
+              scope — with live source ingestion planned for V2.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
