@@ -215,46 +215,30 @@ input[type='search']::-webkit-search-results-decoration {
   animation-play-state: paused;
 }
 
-/* BuildWhat 60fps–120fps GPU-composited logo expand & fade preloader */
-@keyframes bwLogoExpand {
+/* BuildWhat full-screen GPU-composited logo cover preloader (no text) */
+@keyframes bwLogoCover {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.6);
+    transform: translate3d(0, 0, 0) scale(0.65);
     opacity: 1;
   }
-  30% {
+  25% {
+    transform: translate3d(0, 0, 0) scale(1.1);
     opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, 0, 0) scale(18);
+    opacity: 0.9;
   }
   100% {
-    transform: translate3d(0, 0, 0) scale(3.8);
-    opacity: 0;
-  }
-}
-
-@keyframes bwWordmark {
-  0%,
-  20% {
-    transform: translate3d(0, 14px, 0);
-    opacity: 0;
-  }
-  55%,
-  80% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, 0, 0) scale(42);
     opacity: 0;
   }
 }
 
 .bw-preloader-mark {
-  animation: bwLogoExpand 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0) scale(0.6);
-}
-
-.bw-preloader-wordmark {
-  animation: bwWordmark 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: bwLogoCover 1.15s cubic-bezier(0.32, 0, 0.67, 1) forwards;
+  transform: translate3d(0, 0, 0) scale(0.65);
+  transform-origin: center center;
   will-change: transform, opacity;
 }
 
@@ -273,8 +257,7 @@ input[type='search']::-webkit-search-results-decoration {
     transition: none;
   }
 
-  .bw-preloader-mark,
-  .bw-preloader-wordmark {
+  .bw-preloader-mark {
     animation: none;
     opacity: 1;
     transform: none;

@@ -9,8 +9,8 @@ interface PreloaderGateProps {
   children: (problems: ProblemItem[]) => ReactNode;
 }
 
-const EXIT_DELAY_MS = 1450;
-const DONE_DELAY_MS = 1850;
+const EXIT_DELAY_MS = 950;
+const DONE_DELAY_MS = 1300;
 
 export function PreloaderGate({ children }: PreloaderGateProps) {
   const [status, setStatus] = useState<LoadStatus>('loading');
@@ -98,32 +98,16 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
 
       {overlayVisible && (
         <div
-          role="status"
-          aria-live="polite"
-          aria-busy={status !== 'ready'}
-          aria-label="Loading BuildWhat"
-          className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f0f0f0] transition-opacity duration-[400ms] ease-out ${
+          className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#f0f0f0] transition-opacity duration-[350ms] ease-out ${
             exiting && status === 'ready' ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
-          style={{
-            backgroundImage: 'radial-gradient(#dcdcdc 1px, rgb(220 220 220 / 0) 1px)',
-            backgroundSize: '24px 24px',
-            willChange: 'opacity',
-          }}
+          style={{ willChange: 'opacity' }}
+          aria-label="Loading BuildWhat"
         >
-          {/* Centered expanding & fading logo */}
-          <div className="relative flex flex-col items-center justify-center" aria-hidden="true">
-            <div className="bw-preloader-mark flex items-center gap-1.5">
-              <div className="h-9 w-9 rounded-full border-[2.5px] border-black bg-[#c4f041]" />
-              <div className="h-9 w-9 rounded-full bg-black" />
-            </div>
-
-            {/* Crisp wordmark reveal */}
-            <span className="bw-preloader-wordmark absolute top-[calc(100%+20px)] whitespace-nowrap text-2xl font-extrabold uppercase tracking-tight text-black sm:text-3xl">
-              BUILDWHAT
-            </span>
+          <div className="bw-preloader-mark flex items-center gap-1.5">
+            <div className="h-9 w-9 rounded-full border-[2.5px] border-black bg-[#c4f041]" />
+            <div className="h-9 w-9 rounded-full bg-black" />
           </div>
-          <span className="sr-only">Loading BuildWhat problem briefs...</span>
         </div>
       )}
     </>
