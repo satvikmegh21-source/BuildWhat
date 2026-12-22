@@ -12,6 +12,9 @@ const SECURITY_HEADERS = {
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    sourcemap: false,
+  },
   server: {
     headers: SECURITY_HEADERS,
   },

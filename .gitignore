@@ -1,19 +1,31 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build outputs & source maps
 dist/
 dist-ssr/
 *.tsbuildinfo
+*.map
 
 # Logs
 *.log
 npm-debug.log*
 
-# Environment & local secrets
+# Environment, credentials & private keys
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Database dumps, SQL seeds & backups
+*.sql
+*.dump
+*.bak
+
+# Internal drafts
+prompt
 
 # Editor / OS files
 .DS_Store
