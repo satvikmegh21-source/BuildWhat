@@ -9,10 +9,12 @@ interface PreloaderGateProps {
   children: (problems: ProblemItem[]) => ReactNode;
 }
 
-const WAVE_BOXES = [0, 1, 2, 3] as const;
+const MIN_INTRO_MS = 1150;
+const FADE_OUT_MS = 380;
 
 export function PreloaderGate({ children }: PreloaderGateProps) {
   const [status, setStatus] = useState<LoadStatus>('loading');
+  const [introDone, setIntroDone] = useState<boolean>(false);
   const [problems, setProblems] = useState<ProblemItem[]>([]);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [overlayVisible, setOverlayVisible] = useState<boolean>(true);
@@ -23,6 +25,17 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
     setStatus('loading');
     setErrorMessage('');
     setOverlayVisible(true);
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setIntroDone(prefersReduced);
+
+    const introTimer = prefersReduced
+      ? undefined
+      : window.setTimeout(() => {
+          setIntroDone(true);
+        }, MIN_INTRO_MS);
 
     loadValidatedProblems(controller.signal)
       .then((result) => {
@@ -40,17 +53,22 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
 
     return () => {
       controller.abort();
+      if (introTimer !== undefined) {
+        window.clearTimeout(introTimer);
+      }
     };
   }, [attempt]);
 
-  // Smoothly fade out and unmount the white overlay once the dataset is ready
+  const canReveal = status === 'ready' && introDone;
+
+  // Smoothly fade out and unmount the white overlay once data is ready and intro finishes
   useEffect(() => {
-    if (status !== 'ready') return;
+    if (!canReveal) return;
     const timer = window.setTimeout(() => {
       setOverlayVisible(false);
-    }, 320);
+    }, FADE_OUT_MS);
     return () => window.clearTimeout(timer);
-  }, [status]);
+  }, [canReveal]);
 
   if (status === 'error') {
     return (
@@ -87,24 +105,28 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
         <div
           role="status"
           aria-live="polite"
-          aria-busy={status === 'loading'}
-          className={`fixed inset-0 z-50 flex min-h-[100svh] flex-col items-center justify-center bg-[#FFFFFF] transition-opacity duration-300 ${
-            status === 'ready' ? 'pointer-events-none opacity-0' : 'opacity-100'
+          aria-busy={!canReveal}
+          className={`fixed inset-0 z-50 flex min-h-[100svh] flex-col items-center justify-center bg-[#FFFFFF] transition-opacity duration-[380ms] ease-out ${
+            canReveal ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         >
-          <div className="flex items-center gap-2.5" aria-hidden="true">
-            {WAVE_BOXES.map((index) => (
-              <span
-                key={index}
-                className="wave-box h-4 w-4 rounded-[4px] bg-[#16A34A]"
-                style={{
-                  animationDelay: `${index * 110}ms`,
-                  backgroundColor: index % 2 === 0 ? '#16A34A' : '#22C55E',
-                }}
-              />
-            ))}
+          <div className="flex flex-col items-center justify-center gap-4" aria-hidden="true">
+            <svg
+              className="bw-preloader-mark h-16 w-16 sm:h-20 sm:w-20"
+              viewBox="0 0 32 32"
+              width="64"
+              height="64"
+              fill="none"
+            >
+              <circle cx="10" cy="16" r="6" fill="#c4f041" stroke="#000000" strokeWidth="2" />
+              <circle cx="21" cy="16" r="6" fill="#000000" />
+            </svg>
+
+            <span className="bw-preloader-wordmark text-xl font-bold uppercase text-black sm:text-2xl">
+              BUILDWHAT
+            </span>
           </div>
-          <span className="sr-only">Loading problem statements...</span>
+          <span className="sr-only">Loading BuildWhat problem briefs...</span>
         </div>
       )}
     </>
