@@ -1,6 +1,8 @@
 import {
   DIFFICULTIES,
   Difficulty,
+  EvidenceStatus,
+  EvidenceType,
   MONETIZATIONS,
   Monetization,
   NICHES,
@@ -14,6 +16,15 @@ const NICHE_SET = new Set<string>(NICHES);
 const SOURCE_SET = new Set<string>(SOURCES);
 const DIFFICULTY_SET = new Set<string>(DIFFICULTIES);
 const MONETIZATION_SET = new Set<string>(MONETIZATIONS);
+const EVIDENCE_STATUS_SET = new Set<string>(['verified', 'needs_verification', 'illustrative']);
+const EVIDENCE_TYPE_SET = new Set<string>([
+  'thread',
+  'review',
+  'comment',
+  'issue',
+  'survey',
+  'illustrative_example',
+]);
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9_-]{1,63}$/i;
 const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,63}$/;
@@ -116,6 +127,53 @@ export function isValidProblemItem(value: unknown): value is ProblemItem {
     }
   }
 
+  if (value.source_url !== undefined) {
+    if (typeof value.source_url !== 'string' || !isSafeHttpUrl(value.source_url)) {
+      return false;
+    }
+  }
+
+  if (
+    value.source_platform !== undefined &&
+    (typeof value.source_platform !== 'string' || !SOURCE_SET.has(value.source_platform))
+  ) {
+    return false;
+  }
+
+  if (value.source_title !== undefined && !isNonEmptyString(value.source_title, 240)) {
+    return false;
+  }
+
+  if (value.source_author !== undefined && !isNonEmptyString(value.source_author, 120)) {
+    return false;
+  }
+
+  if (value.published_at !== undefined && !isValidIsoDate(value.published_at)) {
+    return false;
+  }
+
+  if (value.verified_at !== undefined && !isValidIsoDate(value.verified_at)) {
+    return false;
+  }
+
+  if (value.original_quote !== undefined && !isNonEmptyString(value.original_quote, 1600)) {
+    return false;
+  }
+
+  if (
+    value.evidence_status !== undefined &&
+    (typeof value.evidence_status !== 'string' || !EVIDENCE_STATUS_SET.has(value.evidence_status))
+  ) {
+    return false;
+  }
+
+  if (
+    value.evidence_type !== undefined &&
+    (typeof value.evidence_type !== 'string' || !EVIDENCE_TYPE_SET.has(value.evidence_type))
+  ) {
+    return false;
+  }
+
   return true;
 }
 
@@ -160,6 +218,15 @@ export function validateProblemDataset(payload: unknown): ValidationResult {
       evidenceQuote: entry.evidenceQuote.trim(),
       evidenceSource: entry.evidenceSource.trim(),
       sourceUrl: sanitizeExternalUrl(entry.sourceUrl) ?? undefined,
+      source_platform: entry.source_platform,
+      source_url: sanitizeExternalUrl(entry.source_url) ?? undefined,
+      source_title: entry.source_title?.trim(),
+      source_author: entry.source_author?.trim(),
+      published_at: entry.published_at,
+      verified_at: entry.verified_at,
+      original_quote: entry.original_quote?.trim(),
+      evidence_status: (entry.evidence_status as EvidenceStatus | undefined),
+      evidence_type: (entry.evidence_type as EvidenceType | undefined),
       mvpIdea: entry.mvpIdea.trim(),
       createdAt: entry.createdAt,
     });

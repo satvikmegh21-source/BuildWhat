@@ -33,6 +33,16 @@ export type SortOption =
   | 'easiest-to-build'
   | 'most-upvoted';
 
+export type EvidenceStatus = 'verified' | 'needs_verification' | 'illustrative';
+
+export type EvidenceType =
+  | 'thread'
+  | 'review'
+  | 'comment'
+  | 'issue'
+  | 'survey'
+  | 'illustrative_example';
+
 export interface ProblemItem {
   id: string;
   title: string;
@@ -43,13 +53,23 @@ export interface ProblemItem {
   source: SourcePlatform;
   difficulty: Difficulty;
   monetization: Monetization;
-  severity: number; // 1–10
+  severity: number; // 1–10 (estimated)
   upvotes: number;
   targetAudience: string;
   willingnessToPay: string;
   evidenceQuote: string;
   evidenceSource: string;
-  sourceUrl?: string; // Optional verified https:// or http:// source permalink
+  sourceUrl?: string; // Legacy alias for optional verified https:// or http:// source permalink
+  // Structured evidence metadata (never fabricated; omit when unavailable)
+  source_platform?: SourcePlatform;
+  source_url?: string;
+  source_title?: string;
+  source_author?: string;
+  published_at?: string; // ISO date string of original public statement
+  verified_at?: string; // ISO date string when BuildWhat verified the source
+  original_quote?: string;
+  evidence_status?: EvidenceStatus;
+  evidence_type?: EvidenceType;
   mvpIdea: string;
   createdAt: string; // ISO date string
 }
