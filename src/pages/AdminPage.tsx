@@ -338,7 +338,7 @@ export function AdminPage({ onBackToExplorer }: AdminPageProps) {
             BuildWhat Admin
           </h1>
           <p className="mt-1.5 text-sm text-black/65">
-            Sign in with your server-configured <code className="font-mono text-xs">ADMIN_PASSWORD</code> to manage problems and evidence sources.
+            Sign in with your server-configured <code className="font-mono text-xs">ADMIN_PASSWORD_HASH</code> credentials to manage problems and evidence sources.
           </p>
 
           <div className="mt-5">

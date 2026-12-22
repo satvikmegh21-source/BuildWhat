@@ -38,10 +38,38 @@ function timingSafeEqualString(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+export function verifyAdminEmail(candidate: string): boolean {
+  const expected = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!expected) return true; // Optional unless ADMIN_EMAIL is configured
+  return timingSafeEqualString(candidate.trim().toLowerCase(), expected);
+}
+
+/**
+ * Verifies password against ADMIN_PASSWORD_HASH formatted as:
+ *   scrypt:<hex-salt>:<hex-derived-key>
+ * Uses crypto.scryptSync and constant-time crypto.timingSafeEqual.
+ */
 export function verifyAdminPassword(candidate: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected || expected.length === 0) return false;
-  return timingSafeEqualString(candidate, expected);
+  const stored = process.env.ADMIN_PASSWORD_HASH?.trim();
+  if (!stored || !candidate) return false;
+
+  const parts = stored.split(':');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+
+  const [, saltHex, hashHex] = parts;
+  if (!saltHex || !hashHex) return false;
+
+  try {
+    const salt = Buffer.from(saltHex, 'hex');
+    const expectedHash = Buffer.from(hashHex, 'hex');
+    if (salt.length === 0 || expectedHash.length === 0) return false;
+
+    const derived = crypto.scryptSync(candidate, salt, expectedHash.length);
+    if (derived.length !== expectedHash.length) return false;
+    return crypto.timingSafeEqual(derived, expectedHash);
+  } catch {
+    return false;
+  }
 }
 
 export function setNoStore(res: VercelResponse): void {
