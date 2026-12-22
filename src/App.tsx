@@ -16,6 +16,7 @@ import { WaitlistBanner } from './components/WaitlistBanner';
 import { WorkflowStepper } from './components/WorkflowStepper';
 import { usePersistentInteractions } from './hooks/usePersistentInteractions';
 import { AppRoute } from './lib/seo';
+import { AdminPage } from './pages/AdminPage';
 import { PolicyMethodologyPage } from './pages/PolicyMethodologyPage';
 import {
   Difficulty,
@@ -37,7 +38,9 @@ function toggleInArray<T>(list: T[], value: T): T[] {
 
 function getCurrentRoute(): AppRoute {
   if (typeof window === 'undefined') return '/';
-  return window.location.pathname === '/policy-methodology' ? '/policy-methodology' : '/';
+  if (window.location.pathname === '/policy-methodology') return '/policy-methodology';
+  if (window.location.pathname === '/admin') return '/admin';
+  return '/';
 }
 
 interface BuildWhatShellProps {
@@ -198,7 +201,9 @@ function BuildWhatShell({ problems }: BuildWhatShellProps) {
       />
 
       <main className="flex-1">
-        {route === '/policy-methodology' ? (
+        {route === '/admin' ? (
+          <AdminPage onBackToExplorer={() => navigate('/')} />
+        ) : route === '/policy-methodology' ? (
           <PolicyMethodologyPage onBackToExplorer={() => navigate('/')} />
         ) : (
           <>

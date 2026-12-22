@@ -7,25 +7,29 @@ dist-ssr/
 *.tsbuildinfo
 *.map
 
-# Logs
-*.log
-npm-debug.log*
-
-# Environment, credentials & private keys
+# Environment files
 .env
+.env.local
+.env.*.local
 .env.*
 !.env.example
+
+# Credentials & private keys
 *.pem
 *.key
 credentials.json
 
-# Database dumps, SQL seeds & backups
+# Database dumps & backups
 *.sql
 *.dump
 *.bak
 
 # Internal drafts
 prompt
+
+# Logs
+*.log
+npm-debug.log*
 
 # Editor / OS files
 .DS_Store

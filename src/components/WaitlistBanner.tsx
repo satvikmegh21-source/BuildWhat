@@ -9,13 +9,13 @@ export function WaitlistBanner() {
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<
-    'idle' | 'error' | 'cooldown' | 'subscribed' | 'duplicate'
+    'idle' | 'submitting' | 'error' | 'cooldown' | 'subscribed' | 'duplicate'
   >('idle');
 
   const mountedAtRef = useRef<number>(Date.now());
   const lastSubmitAtRef = useRef<number>(0);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
     // 1. Honeypot check: silently ignore automated bot fills
@@ -47,6 +47,31 @@ export function WaitlistBanner() {
     }
 
     lastSubmitAtRef.current = now;
+    setStatus('submitting');
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed, website: honeypot }),
+      });
+
+      if (response.ok) {
+        const data = (await response.json()) as { ok?: boolean; alreadySubscribed?: boolean };
+        storage.addWaitlistEmail(trimmed);
+        setStatus(data.alreadySubscribed ? 'duplicate' : 'subscribed');
+        setEmail('');
+        return;
+      }
+
+      if (response.status === 400) {
+        setStatus('error');
+        return;
+      }
+    } catch {
+      // Static local preview fallback when /api/waitlist is not running
+    }
+
     const result = storage.addWaitlistEmail(trimmed);
     if (result.invalid) {
       setStatus('error');
@@ -155,9 +180,10 @@ export function WaitlistBanner() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-5 text-sm font-medium text-white transition-colors hover:bg-black/85"
+                    disabled={status === 'submitting'}
+                    className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-5 text-sm font-medium text-white transition-colors hover:bg-black/85 disabled:opacity-60"
                   >
-                    <span>Join Digest</span>
+                    <span>{status === 'submitting' ? 'Saving...' : 'Join Digest'}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>

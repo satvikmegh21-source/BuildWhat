@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   lastModified: '2026-12-22',
 } as const;
 
-export type AppRoute = '/' | '/policy-methodology';
+export type AppRoute = '/' | '/policy-methodology' | '/admin';
 
 export interface RouteSeoMeta {
   title: string;
@@ -29,6 +29,23 @@ export function buildSeoMeta(
   problems: ProblemItem[],
   hasActiveFilters: boolean
 ): RouteSeoMeta {
+  if (route === '/admin') {
+    const canonicalUrl = `${SITE_CONFIG.origin}/admin`;
+    return {
+      title: 'Admin — BuildWhat',
+      description: 'Internal BuildWhat problem and evidence source management dashboard.',
+      canonicalUrl,
+      robots: 'noindex, nofollow',
+      ogType: 'website',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Admin — BuildWhat',
+        url: canonicalUrl,
+      },
+    };
+  }
+
   if (route === '/policy-methodology') {
     const canonicalUrl = `${SITE_CONFIG.origin}/policy-methodology`;
     return {

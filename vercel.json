@@ -1,8 +1,16 @@
 {
   "rewrites": [
-    { "source": "/policy-methodology", "destination": "/index.html" }
+    { "source": "/policy-methodology", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/api/admin/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+        { "key": "Pragma", "value": "no-cache" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
