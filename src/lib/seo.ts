@@ -2,11 +2,13 @@ import { ProblemItem } from '../types/problem';
 
 export const SITE_CONFIG = {
   name: 'BuildWhat',
-  origin: 'https://buildwhat.app',
+  origin: 'https://buildwhat-nine.vercel.app',
   defaultTitle: 'BuildWhat — Curated Problem Discovery for Builders',
   defaultDescription:
-    'Discover 24 validated startup and micro-SaaS pain points across 8 niches, sourced from Reddit, X, Hacker News, G2, and the App Store.',
-  ogImage: 'https://buildwhat.app/og-preview.svg',
+    'Discover 24 curated startup and micro-SaaS problem briefs across 8 niches to explore what to build next.',
+  ogImage: 'https://buildwhat-nine.vercel.app/og-preview.png',
+  ogImageWidth: '1200',
+  ogImageHeight: '630',
   twitterCard: 'summary_large_image',
   lastModified: '2026-12-22',
 } as const;
@@ -32,7 +34,7 @@ export function buildSeoMeta(
     return {
       title: 'Policy & Methodology — BuildWhat',
       description:
-        'How BuildWhat sources, validates, scores, and maintains curated builder problems, plus localStorage privacy disclosures and takedown policies.',
+        'How BuildWhat curates, scores, and maintains problem briefs, plus localStorage privacy disclosures and takedown policies.',
       canonicalUrl,
       robots: 'index, follow',
       ogType: 'article',
@@ -48,7 +50,7 @@ export function buildSeoMeta(
           url: SITE_CONFIG.origin,
         },
         description:
-          'Data sourcing, verification rubric, scoring methodology, privacy disclosures, and takedown procedures for BuildWhat.',
+          'Data sourcing notes, scoring rubric, privacy disclosures, and takedown procedures for BuildWhat.',
       },
     };
   }

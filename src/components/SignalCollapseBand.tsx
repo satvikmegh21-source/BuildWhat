@@ -61,7 +61,7 @@ export function SignalCollapseBand() {
     <section
       ref={sectionRef}
       aria-labelledby="signal-collapse-heading"
-      className="border-b border-black/12 bg-[#f0f0f0] py-14 sm:py-20"
+      className="overflow-x-clip border-b border-black/12 bg-[#f0f0f0] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">

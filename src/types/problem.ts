@@ -49,6 +49,7 @@ export interface ProblemItem {
   willingnessToPay: string;
   evidenceQuote: string;
   evidenceSource: string;
+  sourceUrl?: string; // Optional verified https:// or http:// source permalink
   mvpIdea: string;
   createdAt: string; // ISO date string
 }

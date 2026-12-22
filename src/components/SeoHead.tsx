@@ -43,6 +43,8 @@ export function SeoHead({ route, problems, hasActiveFilters }: SeoHeadProps) {
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', meta.canonicalUrl);
     upsertMeta('property', 'og:image', SITE_CONFIG.ogImage);
+    upsertMeta('property', 'og:image:width', SITE_CONFIG.ogImageWidth);
+    upsertMeta('property', 'og:image:height', SITE_CONFIG.ogImageHeight);
 
     upsertMeta('name', 'twitter:card', SITE_CONFIG.twitterCard);
     upsertMeta('name', 'twitter:title', meta.title);

@@ -110,6 +110,12 @@ export function isValidProblemItem(value: unknown): value is ProblemItem {
 
   if (!isValidIsoDate(value.createdAt)) return false;
 
+  if (value.sourceUrl !== undefined) {
+    if (typeof value.sourceUrl !== 'string' || !isSafeHttpUrl(value.sourceUrl)) {
+      return false;
+    }
+  }
+
   return true;
 }
 
@@ -153,6 +159,7 @@ export function validateProblemDataset(payload: unknown): ValidationResult {
       willingnessToPay: entry.willingnessToPay.trim(),
       evidenceQuote: entry.evidenceQuote.trim(),
       evidenceSource: entry.evidenceSource.trim(),
+      sourceUrl: sanitizeExternalUrl(entry.sourceUrl) ?? undefined,
       mvpIdea: entry.mvpIdea.trim(),
       createdAt: entry.createdAt,
     });

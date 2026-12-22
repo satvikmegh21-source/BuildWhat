@@ -1,21 +1,52 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Mail } from 'lucide-react';
 import { storage } from '../lib/storage';
 
+const MIN_SUBMIT_DELAY_MS = 1200;
+const COOLDOWN_MS = 5000;
+
 export function WaitlistBanner() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'error' | 'subscribed' | 'duplicate'>('idle');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState<
+    'idle' | 'error' | 'cooldown' | 'subscribed' | 'duplicate'
+  >('idle');
+
+  const mountedAtRef = useRef<number>(Date.now());
+  const lastSubmitAtRef = useRef<number>(0);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
+
+    // 1. Honeypot check: silently ignore automated bot fills
+    if (honeypot.trim().length > 0) {
+      setStatus('subscribed');
+      setEmail('');
+      return;
+    }
+
+    // 2. Minimum elapsed time check: reject instant scripted submissions
+    const now = Date.now();
+    if (now - mountedAtRef.current < MIN_SUBMIT_DELAY_MS) {
+      setStatus('cooldown');
+      return;
+    }
+
+    // 3. Submit cooldown rate limit
+    if (lastSubmitAtRef.current > 0 && now - lastSubmitAtRef.current < COOLDOWN_MS) {
+      setStatus('cooldown');
+      return;
+    }
+
     const trimmed = email.trim();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailPattern = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,63}$/;
 
     if (!emailPattern.test(trimmed)) {
       setStatus('error');
       return;
     }
 
+    lastSubmitAtRef.current = now;
     const result = storage.addWaitlistEmail(trimmed);
     if (result.invalid) {
       setStatus('error');
@@ -26,9 +57,9 @@ export function WaitlistBanner() {
   };
 
   const perks = [
-    'Top 5 validated problems every Monday',
-    'Direct source threads from Reddit, X, HN & G2',
-    'Suggested MVP scope & willingness-to-pay notes',
+    'Top 5 curated problem briefs every Monday',
+    'Direct source threads once V2 ingestion launches',
+    'Suggested MVP scope & estimated buyer notes',
     'Early access to V2 accounts & submissions',
   ];
 
@@ -40,12 +71,12 @@ export function WaitlistBanner() {
     >
       <div className="mx-auto max-w-[1040px] px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <p className="font-hand text-2xl font-medium text-[#547354]">Weekly digest</p>
+          <p className="font-hand text-2xl font-medium text-[#314731]">Weekly digest</p>
           <h2
             id="waitlist-heading"
             className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-black sm:text-5xl"
           >
-            One email. Five real problems.
+            One email. Five curated briefs.
           </h2>
         </div>
 
@@ -54,7 +85,7 @@ export function WaitlistBanner() {
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="flex flex-col justify-between bg-[#c4f041] p-7 sm:p-9">
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-black/70">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-black/75">
                   V2 Early Access
                 </span>
                 <div className="mt-4 flex items-baseline gap-2">
@@ -64,9 +95,9 @@ export function WaitlistBanner() {
                   <span className="font-hand text-3xl text-[#314731]">/forever</span>
                 </div>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-black/80">
-                Stop spending weeks guessing what to build. Get a tight shortlist straight to your
-                inbox each week with zero fluff.
+              <p className="mt-6 text-sm leading-relaxed text-black/85">
+                Stop spending weeks guessing what to build. Get a tight shortlist saved for V2
+                early access with zero fluff.
               </p>
             </div>
 
@@ -84,13 +115,30 @@ export function WaitlistBanner() {
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6">
+                {/* Hidden honeypot field to trap spam bots */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+                >
+                  <label htmlFor="waitlist-website">Website</label>
+                  <input
+                    id="waitlist-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="flex flex-col gap-2.5 sm:flex-row">
                   <div className="relative flex-1">
                     <label htmlFor="waitlist-email" className="sr-only">
                       Email address for weekly problem digest
                     </label>
                     <Mail
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45"
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/65"
                       aria-hidden="true"
                     />
                     <input
@@ -102,7 +150,7 @@ export function WaitlistBanner() {
                         if (status !== 'idle') setStatus('idle');
                       }}
                       placeholder="you@domain.com"
-                      className="h-11 w-full rounded-full border border-black/20 bg-[#f7f7f7] pl-10 pr-4 text-sm text-black placeholder:text-black/40 focus:border-black focus:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                      className="h-11 w-full rounded-full border border-black/25 bg-[#f7f7f7] pl-10 pr-4 text-sm text-black placeholder:text-black/60 focus:border-black focus:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                     />
                   </div>
                   <button
@@ -119,18 +167,23 @@ export function WaitlistBanner() {
                     Please enter a valid email address.
                   </p>
                 )}
+                {status === 'cooldown' && (
+                  <p role="alert" className="mt-2.5 text-xs font-medium text-black/75">
+                    Please wait a moment before submitting again.
+                  </p>
+                )}
                 {status === 'subscribed' && (
                   <p
                     role="status"
                     className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-[#314731]"
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Saved locally for V2 early access. Thanks for joining!</span>
+                    <span>Saved locally in your browser (V1 demo — not sent to a server yet).</span>
                   </p>
                 )}
                 {status === 'duplicate' && (
                   <p role="status" className="mt-2.5 text-xs font-medium text-black/70">
-                    That email is already saved on your V2 waitlist.
+                    That email is already saved on your local waitlist.
                   </p>
                 )}
               </form>

@@ -4,11 +4,13 @@ import {
   Bookmark,
   Clock,
   DollarSign,
+  ExternalLink,
   Lightbulb,
   Users,
   X,
 } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { sanitizeExternalUrl } from '../lib/validation';
 import { ProblemItem } from '../types/problem';
 import { formatRelativeDate } from '../utils/filters';
 import { getNicheColor } from '../utils/nicheTheme';
@@ -50,6 +52,7 @@ export function ProblemDrawer({
 
   const displayUpvotes = problem.upvotes + (isUpvoted ? 1 : 0);
   const nicheColor = getNicheColor(problem.niche);
+  const safeSourceUrl = sanitizeExternalUrl(problem.sourceUrl);
 
   return (
     <div
@@ -188,8 +191,23 @@ export function ProblemDrawer({
               <p className="text-[15px] italic leading-relaxed text-black">
                 “{problem.evidenceQuote}”
               </p>
-              <footer className="mt-3 font-mono text-[11px] text-black/55">
-                Simulated sample — {problem.evidenceSource}
+              <footer className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-black/65">
+                {safeSourceUrl ? (
+                  <>
+                    <span>{problem.evidenceSource}</span>
+                    <a
+                      href={safeSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-black underline decoration-black/30 underline-offset-2 hover:decoration-black"
+                    >
+                      <span>Open source</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </>
+                ) : (
+                  <span>Illustrative sample — no live source URL linked yet ({problem.evidenceSource})</span>
+                )}
               </footer>
             </blockquote>
           </section>

@@ -12,7 +12,7 @@ const MOTIFS = [
 export function LoopRibbon() {
   return (
     <div
-      aria-label="Recurring validated pain-point motifs"
+      aria-label="Recurring pain-point motifs"
       className="marquee-container overflow-hidden border-b border-black/12 bg-white py-3.5"
     >
       <div className="marquee-track items-center gap-8 pr-8">

@@ -21,7 +21,7 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex h-[54px] max-w-[1080px] items-center justify-between gap-3 rounded-full border border-black/15 bg-white/75 px-2.5 pl-4 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.05)] sm:px-3 sm:pl-5">
+      <div className="mx-auto flex h-[54px] max-w-[1080px] items-center justify-between gap-2 rounded-full border border-black/15 bg-white/80 px-2 pl-3.5 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.05)] sm:gap-3 sm:px-3 sm:pl-5">
         {/* Left: Custom looping geometric wordmark */}
         <a
           href="/"
@@ -29,7 +29,7 @@ export function Navbar({
             e.preventDefault();
             onNavigate('/');
           }}
-          className="group flex shrink-0 items-center gap-2 focus-visible:rounded-full"
+          className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 focus-visible:rounded-full"
           aria-label="BuildWhat home"
         >
           <svg
@@ -43,7 +43,7 @@ export function Navbar({
             <circle cx="6.5" cy="7" r="5" fill="#c4f041" stroke="#000" strokeWidth="1.75" />
             <circle cx="17.5" cy="7" r="5" fill="#000" />
           </svg>
-          <span className="text-[15px] font-bold tracking-[-0.04em] text-black uppercase">
+          <span className="text-[13.5px] font-bold tracking-[-0.04em] text-black uppercase sm:text-[15px]">
             BuildWhat
           </span>
         </a>
@@ -96,7 +96,7 @@ export function Navbar({
             onClick={onToggleSavedOnly}
             aria-pressed={savedOnly}
             aria-label={savedOnly ? 'Show all problems' : `Show saved problems (${savedCount})`}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors ${
+            className={`inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors sm:h-9 ${
               savedOnly
                 ? 'border-black bg-[#c4f041] text-black'
                 : 'border-black/15 bg-white text-black hover:border-black/40'
@@ -115,7 +115,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenSubmitModal}
-            className="twin-pill inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="twin-pill inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:h-9"
           >
             <span
               className="twin-pill-arrow hidden h-9 w-9 items-center justify-center rounded-full bg-black text-white sm:inline-flex"
@@ -123,8 +123,9 @@ export function Navbar({
             >
               <ArrowUpRight className="h-4 w-4" />
             </span>
-            <span className="inline-flex h-9 items-center rounded-full bg-black px-4 text-xs font-medium tracking-[-0.01em] text-white transition-colors hover:bg-black/85 sm:text-[13px]">
-              Submit Problem
+            <span className="inline-flex h-10 items-center rounded-full bg-black px-3.5 text-xs font-medium tracking-[-0.01em] text-white transition-colors hover:bg-black/85 sm:h-9 sm:px-4 sm:text-[13px]">
+              Submit
+              <span className="hidden sm:inline">&nbsp;Problem</span>
             </span>
           </button>
         </div>

@@ -1,4 +1,5 @@
-import { ArrowUp, Bookmark, Clock } from 'lucide-react';
+import { ArrowUp, Bookmark, Clock, ExternalLink } from 'lucide-react';
+import { sanitizeExternalUrl } from '../lib/validation';
 import { ProblemItem } from '../types/problem';
 import { getMonetizationShortLabel } from '../utils/filters';
 import { getNicheColor } from '../utils/nicheTheme';
@@ -23,6 +24,7 @@ export function ProblemCard({
   const displayUpvotes = problem.upvotes + (isUpvoted ? 1 : 0);
   const nicheColor = getNicheColor(problem.niche);
   const isHighMon = problem.monetization === 'High (B2B/SaaS)';
+  const safeSourceUrl = sanitizeExternalUrl(problem.sourceUrl);
 
   return (
     <article className="group relative flex h-full flex-col rounded-[20px] border border-black/12 bg-white p-5 shadow-soft transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-black/45">
@@ -90,6 +92,23 @@ export function ProblemCard({
         )}
       </div>
 
+      {/* Honest source line: clickable link when verified, explicit pending label otherwise */}
+      <div className="relative z-10 mb-3 text-[11px] font-mono text-black/65">
+        {safeSourceUrl ? (
+          <a
+            href={safeSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 underline decoration-black/25 underline-offset-2 transition-colors hover:text-black hover:decoration-black"
+          >
+            <span>Source thread</span>
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        ) : (
+          <span>Source pending (illustrative entry)</span>
+        )}
+      </div>
+
       {/* Action row pinned cleanly to the bottom */}
       <div className="relative z-10 mt-auto flex items-center justify-between gap-2 pt-0.5">
         <button
@@ -97,7 +116,7 @@ export function ProblemCard({
           onClick={() => onToggleUpvote(problem.id)}
           aria-pressed={isUpvoted}
           aria-label={`${isUpvoted ? 'Remove upvote from' : 'Upvote'} ${problem.title} (${displayUpvotes} upvotes)`}
-          className={`inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors ${
+          className={`inline-flex h-10 sm:h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 sm:px-3 text-xs font-medium transition-colors ${
             isUpvoted
               ? 'border-black bg-black text-white'
               : 'border-black/15 bg-white text-black hover:border-black'
@@ -115,7 +134,7 @@ export function ProblemCard({
           onClick={() => onToggleSave(problem.id)}
           aria-pressed={isSaved}
           aria-label={`${isSaved ? 'Remove bookmark for' : 'Save'} ${problem.title}`}
-          className={`inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors ${
+          className={`inline-flex h-10 sm:h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 sm:px-3 text-xs font-medium transition-colors ${
             isSaved
               ? 'border-black bg-[#c4f041] text-black'
               : 'border-black/15 bg-white text-black hover:border-black'

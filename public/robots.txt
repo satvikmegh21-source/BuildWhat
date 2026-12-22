@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*?*
 Disallow: /api/
 
-Sitemap: https://buildwhat.app/sitemap.xml
+Sitemap: https://buildwhat-nine.vercel.app/sitemap.xml

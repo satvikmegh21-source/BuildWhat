@@ -67,7 +67,7 @@ const STEPS: WorkflowStep[] = [
   {
     index: '04/04',
     label: 'MVP Angle',
-    title: 'Turn a validated complaint into a weekend spec.',
+    title: 'Turn a structured brief into a weekend spec.',
     summary:
       'Open any card to review the target audience, estimated willingness to pay, and a concrete 2–3 sentence starting build.',
     color: '#aac2aa',

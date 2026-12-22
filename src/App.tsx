@@ -215,6 +215,63 @@ function BuildWhatShell({ problems }: BuildWhatShellProps) {
 
             <WorkflowStepper />
 
+            {/* Concise "How we score" transparency band */}
+            <section
+              id="how-we-score"
+              aria-labelledby="how-we-score-heading"
+              className="border-b border-black/12 bg-[#f7f7f7] py-10"
+            >
+              <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                  <h2
+                    id="how-we-score-heading"
+                    className="text-xl font-semibold tracking-[-0.02em] text-black"
+                  >
+                    How we score
+                  </h2>
+                  <a
+                    href="/policy-methodology#scoring"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/policy-methodology');
+                    }}
+                    className="text-xs font-medium text-black/75 underline decoration-black/30 underline-offset-4 transition-colors hover:text-black hover:decoration-black"
+                  >
+                    Full rubric &amp; methodology
+                  </a>
+                </div>
+                <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div className="rounded-[14px] border border-black/12 bg-white p-4">
+                    <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-black/70">
+                      Severity (1–10)
+                    </dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-black/75">
+                      Critical (8–10) signals direct revenue loss or blockers; Moderate (5–7) is
+                      weekly friction; Minor (1–4) is convenience polish.
+                    </dd>
+                  </div>
+                  <div className="rounded-[14px] border border-black/12 bg-white p-4">
+                    <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-black/70">
+                      Build Difficulty
+                    </dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-black/75">
+                      Weekend Project (2–3 day single workflow), 1–2 Weeks (integrations or auth),
+                      or 1+ Month (multi-tenant or compliance scope).
+                    </dd>
+                  </div>
+                  <div className="rounded-[14px] border border-black/12 bg-white p-4">
+                    <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-black/70">
+                      Monetization Potential
+                    </dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-black/75">
+                      High B2B/SaaS (budget owner, $49–$500+/mo), Medium Micro-SaaS ($9–$49/mo), or
+                      Low (free/freemium utility). V1 scores are editorial estimates.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
             <section
               id="explorer"
               ref={explorerRef}
@@ -227,7 +284,7 @@ function BuildWhatShell({ problems }: BuildWhatShellProps) {
                     Filter &amp; compare
                   </p>
                   <h2 className="text-3xl font-semibold tracking-[-0.03em] text-black sm:text-[42px] sm:leading-none">
-                    Browse validated problems.
+                    Browse curated problems.
                   </h2>
                 </div>
                 <p className="text-sm text-black/70" aria-live="polite">
@@ -358,7 +415,7 @@ function BuildWhatShell({ problems }: BuildWhatShellProps) {
                       <p className="mt-1.5 max-w-sm text-sm text-black/70">
                         {filters.savedOnly && savedIds.size === 0
                           ? 'You have not bookmarked any problems yet. Save a few cards to build your shortlist.'
-                          : 'Try removing a filter or broadening your search term to explore more validated pain points.'}
+                          : 'Try removing a filter or broadening your search term to explore more curated briefs.'}
                       </p>
                       <button
                         type="button"
