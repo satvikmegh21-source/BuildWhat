@@ -215,51 +215,46 @@ input[type='search']::-webkit-search-results-decoration {
   animation-play-state: paused;
 }
 
-/* BuildWhat bespoke logo scale-up + subtle pulse & wordmark reveal preloader */
-@keyframes bw-logo-enter {
+/* BuildWhat 60fps–120fps GPU-composited logo expand & fade preloader */
+@keyframes bwLogoExpand {
   0% {
-    opacity: 0.25;
-    transform: scale(0.58);
-  }
-  42% {
+    transform: translate3d(0, 0, 0) scale(0.6);
     opacity: 1;
-    transform: scale(1.16);
   }
-  62% {
-    opacity: 0.96;
-    transform: scale(1.02);
-  }
-  80% {
+  30% {
     opacity: 1;
-    transform: scale(1.1);
   }
   100% {
-    opacity: 0.72;
-    transform: scale(1.22);
+    transform: translate3d(0, 0, 0) scale(3.8);
+    opacity: 0;
   }
 }
 
-@keyframes bw-wordmark-reveal {
+@keyframes bwWordmark {
   0%,
-  36% {
-    opacity: 0;
+  20% {
     transform: translate3d(0, 14px, 0);
-    letter-spacing: 0.08em;
+    opacity: 0;
+  }
+  55%,
+  80% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
   }
   100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    letter-spacing: -0.04em;
+    transform: translate3d(0, -6px, 0);
+    opacity: 0;
   }
 }
 
 .bw-preloader-mark {
-  animation: bw-logo-enter 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: bwLogoExpand 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
+  transform: translate3d(0, 0, 0) scale(0.6);
 }
 
 .bw-preloader-wordmark {
-  animation: bw-wordmark-reveal 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: bwWordmark 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 

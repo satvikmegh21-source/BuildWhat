@@ -9,33 +9,39 @@ interface PreloaderGateProps {
   children: (problems: ProblemItem[]) => ReactNode;
 }
 
-const MIN_INTRO_MS = 1150;
-const FADE_OUT_MS = 380;
+const EXIT_DELAY_MS = 1450;
+const DONE_DELAY_MS = 1850;
 
 export function PreloaderGate({ children }: PreloaderGateProps) {
   const [status, setStatus] = useState<LoadStatus>('loading');
-  const [introDone, setIntroDone] = useState<boolean>(false);
+  const [exiting, setExiting] = useState<boolean>(false);
+  const [overlayVisible, setOverlayVisible] = useState<boolean>(true);
   const [problems, setProblems] = useState<ProblemItem[]>([]);
   const [errorMessage, setErrorMessage] = useState<string>('');
-  const [overlayVisible, setOverlayVisible] = useState<boolean>(true);
   const [attempt, setAttempt] = useState<number>(0);
 
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
     setErrorMessage('');
-    setOverlayVisible(true);
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setIntroDone(prefersReduced);
 
-    const introTimer = prefersReduced
+    if (prefersReduced) {
+      setOverlayVisible(false);
+    } else {
+      setExiting(false);
+      setOverlayVisible(true);
+    }
+
+    const exitTimer = prefersReduced
       ? undefined
-      : window.setTimeout(() => {
-          setIntroDone(true);
-        }, MIN_INTRO_MS);
+      : window.setTimeout(() => setExiting(true), EXIT_DELAY_MS);
+    const doneTimer = prefersReduced
+      ? undefined
+      : window.setTimeout(() => setOverlayVisible(false), DONE_DELAY_MS);
 
     loadValidatedProblems(controller.signal)
       .then((result) => {
@@ -49,34 +55,23 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
           error instanceof Error ? error.message : 'Unable to load problem statements.';
         setErrorMessage(message);
         setStatus('error');
+        setOverlayVisible(false);
       });
 
     return () => {
       controller.abort();
-      if (introTimer !== undefined) {
-        window.clearTimeout(introTimer);
-      }
+      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
+      if (doneTimer !== undefined) window.clearTimeout(doneTimer);
     };
   }, [attempt]);
-
-  const canReveal = status === 'ready' && introDone;
-
-  // Smoothly fade out and unmount the white overlay once data is ready and intro finishes
-  useEffect(() => {
-    if (!canReveal) return;
-    const timer = window.setTimeout(() => {
-      setOverlayVisible(false);
-    }, FADE_OUT_MS);
-    return () => window.clearTimeout(timer);
-  }, [canReveal]);
 
   if (status === 'error') {
     return (
       <div
         role="alert"
-        className="flex min-h-[100svh] flex-col items-center justify-center bg-[#FFFFFF] px-6 text-center text-black"
+        className="flex min-h-[100svh] flex-col items-center justify-center bg-[#f0f0f0] px-6 text-center text-black"
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-black/15 bg-[#f0f0f0] text-black">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-black/15 bg-white text-black">
           <AlertTriangle className="h-6 w-6" aria-hidden="true" />
         </div>
         <h1 className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-black">
@@ -105,24 +100,26 @@ export function PreloaderGate({ children }: PreloaderGateProps) {
         <div
           role="status"
           aria-live="polite"
-          aria-busy={!canReveal}
-          className={`fixed inset-0 z-50 flex min-h-[100svh] flex-col items-center justify-center bg-[#FFFFFF] transition-opacity duration-[380ms] ease-out ${
-            canReveal ? 'pointer-events-none opacity-0' : 'opacity-100'
+          aria-busy={status !== 'ready'}
+          aria-label="Loading BuildWhat"
+          className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f0f0f0] transition-opacity duration-[400ms] ease-out ${
+            exiting && status === 'ready' ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
+          style={{
+            backgroundImage: 'radial-gradient(#dcdcdc 1px, rgb(220 220 220 / 0) 1px)',
+            backgroundSize: '24px 24px',
+            willChange: 'opacity',
+          }}
         >
-          <div className="flex flex-col items-center justify-center gap-4" aria-hidden="true">
-            <svg
-              className="bw-preloader-mark h-16 w-16 sm:h-20 sm:w-20"
-              viewBox="0 0 32 32"
-              width="64"
-              height="64"
-              fill="none"
-            >
-              <circle cx="10" cy="16" r="6" fill="#c4f041" stroke="#000000" strokeWidth="2" />
-              <circle cx="21" cy="16" r="6" fill="#000000" />
-            </svg>
+          {/* Centered expanding & fading logo */}
+          <div className="relative flex flex-col items-center justify-center" aria-hidden="true">
+            <div className="bw-preloader-mark flex items-center gap-1.5">
+              <div className="h-9 w-9 rounded-full border-[2.5px] border-black bg-[#c4f041]" />
+              <div className="h-9 w-9 rounded-full bg-black" />
+            </div>
 
-            <span className="bw-preloader-wordmark text-xl font-bold uppercase text-black sm:text-2xl">
+            {/* Crisp wordmark reveal */}
+            <span className="bw-preloader-wordmark absolute top-[calc(100%+20px)] whitespace-nowrap text-2xl font-extrabold uppercase tracking-tight text-black sm:text-3xl">
               BUILDWHAT
             </span>
           </div>
