@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f0f0f0;
+  --surface: #ffffff;
+  --ink: #000000;
+  --muted: rgba(0, 0, 0, 0.62);
+  --subtle: rgba(0, 0, 0, 0.42);
+  --border: rgba(0, 0, 0, 0.13);
+  --border-strong: rgba(0, 0, 0, 0.28);
+  --lime: #c4f041;
+  --lime-light: #e0f661;
+  --coral: #fa8e66;
+  --apricot: #f3bd77;
+  --sky: #bce6fa;
+  --ice: #bee7f5;
+  --steel: #9ec3d5;
+  --sage: #aac2aa;
+  --sage-ink: #547354;
+  --ease-loopsii: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    color-scheme: light;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: 'DM Sans', Arial, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+
+  p,
+  li,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blush-red engineering graph paper texture (Loopsii signature motif) */
+.graph-paper {
+  background-image:
+    linear-gradient(90deg, rgba(255, 110, 110, 0.15) 1px, rgba(255, 110, 110, 0) 1px),
+    linear-gradient(rgba(255, 110, 110, 0.15) 1px, rgba(255, 110, 110, 0) 1px);
+  background-size: 34px 34px;
+}
+
+/* Crisp drafting-grid lines */
+.draft-grid {
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, rgba(0, 0, 0, 0) 1px),
+    linear-gradient(rgba(0, 0, 0, 0.08) 1px, rgba(0, 0, 0, 0) 1px);
+  background-size: 48px 48px;
+}
+
+/* Hang opening curly quotes cleanly outside text edge */
+blockquote p:first-of-type {
+  text-indent: -0.42em;
+}
+
+@supports (hanging-punctuation: first) {
+  blockquote p:first-of-type {
+    hanging-punctuation: first;
+    text-indent: 0;
+  }
+}
+
+/* Hide native search cancel icon so only our custom Lucide button shows */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Clean light scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* Accessible visually hidden checkbox input preserving keyboard/label navigation */
+.sr-only-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Kinetic twin-pill hover animation */
+.twin-pill:hover .twin-pill-arrow {
+  transform: translate(1px, -1px) rotate(12deg);
+}
+
+.twin-pill-arrow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in-left {
+  animation: drawer-in-left 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 180ms ease-out forwards;
+}
+
+/* Loopsii editorial mount reveal (0.7s ease-out curve) */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-up {
+  animation: reveal-up 720ms var(--ease-loopsii) both;
+}
+
+/* Continuous horizontal loop ribbon for recurring pain-point motifs */
+@keyframes marquee-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-loop 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Four green boxes staggered wave animation for the data-gated preloader */
+@keyframes wave-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.wave-box {
+  animation: wave-bounce 900ms cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-drawer-in,
+  .animate-drawer-in-left,
+  .animate-fade-in {
+    animation: none;
+  }
+
+  .twin-pill-arrow {
+    transition: none;
+  }
+
+  @keyframes wave-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .wave-box {
+    animation: wave-pulse 1400ms ease-in-out infinite;
+    transform: none;
+    will-change: opacity;
+  }
+
+  .reveal-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
