@@ -14,11 +14,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!process.env.ADMIN_PASSWORD_HASH || !process.env.SESSION_SECRET) {
-    return res.status(503).json({
-      error: 'Admin auth is not configured on the server (missing ADMIN_PASSWORD_HASH or SESSION_SECRET).',
-    });
-  }
+  if (!process.env.ADMIN_PASSWORD || !process.env.SESSION_SECRET) {
+  return res.status(503).json({
+    error: 'Admin auth is not configured on the server (missing ADMIN_PASSWORD or SESSION_SECRET).',
+  });
+}
 
   const body = typeof req.body === 'object' && req.body !== null ? req.body : {};
   const email = typeof body.email === 'string' ? body.email : '';
