@@ -41,6 +41,7 @@ function timingSafeEqualString(a: string, b: string): boolean {
 export function verifyAdminEmail(candidate: string): boolean {
   const expected = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   if (!expected) return true; // Optional unless ADMIN_EMAIL is configured
+  if (typeof candidate !== 'string' || !candidate.trim()) return false;
   return timingSafeEqualString(candidate.trim().toLowerCase(), expected);
 }
 
@@ -58,6 +59,14 @@ export function verifyAdminPassword(candidate: string): boolean {
 
   const [, saltHex, hashHex] = parts;
   if (!saltHex || !hashHex) return false;
+  if (
+    saltHex.length % 2 !== 0 ||
+    hashHex.length % 2 !== 0 ||
+    !/^[0-9a-f]+$/i.test(saltHex) ||
+    !/^[0-9a-f]+$/i.test(hashHex)
+  ) {
+    return false;
+  }
 
   try {
     const salt = Buffer.from(saltHex, 'hex');

@@ -2,7 +2,6 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   createSessionCookie,
   setNoStore,
-  verifyAdminEmail,
   verifyAdminPassword,
 } from '../../_auth';
 
@@ -14,22 +13,33 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!process.env.ADMIN_PASSWORD || !process.env.SESSION_SECRET) {
-  return res.status(503).json({
-    error: 'Admin auth is not configured on the server (missing ADMIN_PASSWORD or SESSION_SECRET).',
-  });
-}
-
-  const body = typeof req.body === 'object' && req.body !== null ? req.body : {};
-  const email = typeof body.email === 'string' ? body.email : '';
-  const password = typeof body.password === 'string' ? body.password : '';
-
-  if (process.env.ADMIN_EMAIL && !verifyAdminEmail(email)) {
-    return res.status(401).json({ error: 'Invalid credentials.' });
+  if (
+    !process.env.ADMIN_PASSWORD_HASH?.trim() ||
+    !process.env.SESSION_SECRET ||
+    process.env.SESSION_SECRET.length < 16
+  ) {
+    return res.status(503).json({
+      error: 'Admin auth is not configured on the server (missing ADMIN_PASSWORD_HASH or SESSION_SECRET).',
+    });
   }
 
+  let parsedBody: unknown = req.body;
+  if (typeof req.body === 'string') {
+    try {
+      parsedBody = JSON.parse(req.body);
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON request body.' });
+    }
+  }
+
+  const body =
+    typeof parsedBody === 'object' && parsedBody !== null
+      ? (parsedBody as Record<string, unknown>)
+      : {};
+  const password = typeof body.password === 'string' ? body.password : '';
+
   if (!password || !verifyAdminPassword(password)) {
-    return res.status(401).json({ error: 'Invalid credentials.' });
+    return res.status(401).json({ error: 'Invalid password.' });
   }
 
   res.setHeader('Set-Cookie', createSessionCookie());
